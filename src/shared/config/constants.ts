@@ -75,6 +75,8 @@ export const STORAGE_KEYS = {
     SIDEBAR_COLLAPSED: 'sidebar_collapsed',
     SIDEBAR_SECTIONS: 'sidebar_collapsed_sections',
     LANGUAGE: 'language',
+    /** 'off' when the person turned the December decoration off; absent means on */
+    HOLIDAY_DECOR: 'holiday_decor',
     /** While impersonating: the super admin's own session, restored on exit or when the short-lived token expires */
     IMPERSONATOR_TOKEN: 'impersonator_token',
     IMPERSONATOR_USER: 'impersonator_user',

@@ -16,6 +16,7 @@ import { useAuth, useNotification } from "../../../shared/context";
 import { STORAGE_KEYS, ROUTES } from "../../../shared/config/constants";
 import { useNavigate } from "react-router-dom";
 import { useTheme, type Theme } from "../../../shared/hooks";
+import { isHolidaySeason, setHolidayDecor, useHolidayDecor } from "../../../shared/seasonal/holiday";
 
 export const SettingsPage: React.FC = () => {
   const { user, logout } = useAuth();
@@ -23,6 +24,7 @@ export const SettingsPage: React.FC = () => {
   const navigate = useNavigate();
 
   const { theme, setTheme } = useTheme();
+  const holidayDecor = useHolidayDecor();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
     localStorage.getItem(STORAGE_KEYS.SIDEBAR_COLLAPSED) === "true"
   );
@@ -186,6 +188,36 @@ export const SettingsPage: React.FC = () => {
               />
             </button>
           </div>
+          {isHolidaySeason() && (
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-slate-900 dark:text-white">
+                  Decoración navideña
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Nieve y gorro en el logo durante diciembre, solo en este navegador
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={holidayDecor}
+                aria-label="Decoración navideña"
+                onClick={() => setHolidayDecor(!holidayDecor)}
+                className={`relative shrink-0 w-11 h-6 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-card-dark ${
+                  holidayDecor
+                    ? "bg-primary"
+                    : "bg-slate-300 dark:bg-slate-600"
+                }`}
+              >
+                <span
+                  className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${
+                    holidayDecor ? "translate-x-5" : ""
+                  }`}
+                />
+              </button>
+            </div>
+          )}
         </div>
       </Card>
 

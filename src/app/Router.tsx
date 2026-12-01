@@ -76,6 +76,8 @@ const TimeReportPage = page(() => import("../features/activities"), "TimeReportP
 // Demo mode (docs/demo.md): its own chunk, downloaded only while the demo access is on.
 const DemoPage = page(() => import("../features/demo"), "DemoPage");
 
+import { HolidayLayer } from "../shared/seasonal/holiday";
+
 export const AppRouter: React.FC = () => {
   const demo = useDemoEnabled();
 
@@ -85,6 +87,7 @@ export const AppRouter: React.FC = () => {
         <ConfirmProvider>
           <NotificationProvider>
             <GlobalErrorListener />
+            <HolidayLayer />
             <Routes>
               <Route element={<PublicRoute />}>
                 <Route element={<AuthLayout />}>

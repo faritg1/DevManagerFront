@@ -33,6 +33,21 @@ input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible, input[t
     }
 }
 
+/* December decoration (src/shared/seasonal/holiday.tsx): snow that only the compositor moves and that never takes a click.
+   Each flake is two boxes: the outer one falls at a constant speed, the inner one sways, so the path is a soft curve. */
+.holiday-snow { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; contain: strict; }
+.holiday-snow > span { position: absolute; top: -28px; animation: holiday-fall linear infinite; will-change: transform; }
+.holiday-snow i { display: block; animation: holiday-sway ease-in-out infinite alternate; will-change: transform; }
+/* On a light page white snow disappears and an outlined dot reads as a bubble: ice blue, solid, like the crystals */
+.holiday-dot { border-radius: 9999px; background: #9fd0f2; box-shadow: 0 1px 2px rgb(30 64 175 / .16); }
+.holiday-crystal { color: #7cc4f0; filter: drop-shadow(0 1px 1px rgb(30 64 175 / .18)); }
+.dark .holiday-dot { background: #fff; box-shadow: 0 0 5px rgb(255 255 255 / .55); }
+.dark .holiday-crystal { color: #dbeafe; filter: drop-shadow(0 0 3px rgb(191 219 254 / .45)); }
+@keyframes holiday-fall { to { transform: translate3d(0, calc(100vh + 56px), 0); } }
+@keyframes holiday-sway { from { transform: translate3d(-14px, 0, 0) rotate(-25deg); } to { transform: translate3d(14px, 0, 0) rotate(35deg); } }
+@media (prefers-reduced-motion: reduce) { .holiday-snow { display: none; } }
+@media print { .holiday-snow { display: none; } }
+
 /* Print / "Guardar como PDF": only the page content, light colors, full-width readable tables. */
 @media print {
     @page { margin: 12mm; }

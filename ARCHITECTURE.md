@@ -240,3 +240,12 @@ User Action → Feature Page → API Client → .NET Backend
 4. **Type Safety**: TypeScript en toda la aplicación
 5. **Preparado para testing**: Fácil de mockear dependencias
 6. **Integración limpia**: API layer preparado para .NET backend
+
+## Decoración de temporada
+
+`src/shared/seasonal/holiday.tsx` enciende la decoración navideña durante todo diciembre, según el reloj del dispositivo, y la apaga sola el 1 de enero. No necesita despliegue ni configuración.
+
+- `HolidayLayer` (montada una vez en `Router.tsx`) dibuja la nieve: solo CSS, sin script en marcha, `pointer-events: none` y `aria-hidden`. No aparece con «reducir movimiento» ni al imprimir (reglas en `index.css`).
+- `HolidayHat` es el gorro que `BrandMark` dibuja sobre el logo.
+- Cada persona la apaga en Configuración → Interfaz → «Decoración navideña»; se guarda en su navegador (`STORAGE_KEYS.HOLIDAY_DECOR`).
+- Para otra temporada: una función como `isHolidaySeason` y su capa, en la misma carpeta. Las pruebas fijan la fecha con `page.clock.setFixedTime` (`e2e/holiday.spec.ts`).
